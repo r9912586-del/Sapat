@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SC SAPAT · Премиальное производство одежды</title>
+    
+    <!-- SEO -->
+    <meta name="description" content="SC Sapat — современное производство одежды премиум-класса. Индивидуальный пошив, оптовые заказы, 200+ моделей.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Цвета */
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #c17b5e;
+            --accent-light: #e6b8a2;
+            --accent-dark: #9e5f45;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+            
+            /* Glassmorphism */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --glass-blur: 15px;
+            
+            /* Neumorphism */
+            --neu-bg: #e0e0e0;
+            --neu-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+            
+            /* Шрифты */
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Транзишены */
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--secondary);
+            color: var(--gray-900);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+        
+        body.dark-theme {
+            background-color: var(--gray-900);
+            color: var(--gray-100);
+        }
+        
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            letter-spacing: -0.02em;
+        }
+        
+        h2 {
+            font-size: clamp(36px, 6vw, 64px);
+            letter-spacing: -0.01em;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 60px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        /* ===== GLASSMORPHISM ===== */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+        
+        /* ===== NEUMORPHISM ===== */
+        .neu-card {
+            background: var(--neu-bg);
+            box-shadow: var(--neu-shadow);
+            border-radius: 50px;
+        }
+        
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(193, 123, 94, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-dark {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .btn-dark:hover {
+            background: var(--gray-800);
+        }
+        
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1400px;
+            padding: 20px 30px;
+            border-radius: 60px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .dark-theme .header {
+            background: rgba(0, 0, 0, 0.8);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .header.scrolled {
+            padding: 15px 30px;
+            top: 10px;
+        }
+        
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo a {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .dark-theme .logo a {
+            color: var(--secondary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+        
+        .nav-link {
+            color: var(--gray-800);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .dark-theme .nav-link {
+            color: var(--gray-200);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray-800);
+        }
+        
+        .dark-theme .theme-toggle {
+            color: var(--gray-200);
+        }
+        
+        .cart-icon, .user-icon {
+            color: var(--gray-800);
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .dark-theme .cart-icon,
+        .dark-theme .user-icon {
+            color: var(--gray-200);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 20px;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gray-800);
+            transition: var(--transition);
+        }
+        
+        .dark-theme .menu-toggle span {
+            background: var(--gray-200);
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+        }
+        
+        .hero-content {
+            color: white;
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .hero-title span {
+            color: var(--accent);
+            display: block;
+            font-size: clamp(24px, 4vw, 48px);
+            font-weight: 400;
+            margin-top: 10px;
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 30px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-20px);}
+            60% {transform: translateX(-50%) translateY(-10px);}
+        }
+        
+        /* ===== CATALOG ===== */
+        .catalog {
+            padding: 100px 0;
+        }
+        
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .catalog-filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 24px;
+            border: none;
+            background: var(--gray-100);
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .dark-theme .filter-btn {
+            background: var(--gray-800);
+            color: var(--gray-200);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .catalog-sort select {
+            padding: 12px 30px 12px 20px;
+            border: 2px solid var(--gray-200);
+            border-radius: 40px;
+            background: transparent;
+            font-size: 14px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+        
+        .dark-theme .catalog-sort select {
+            border-color: var(--gray-700);
+            color: var(--gray-200);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        /* 3D Карточка товара */
+        .product-card {
+            position: relative;
+            perspective: 1500px;
+            height: 450px;
+            cursor: pointer;
+        }
+        
+        .product-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .product-card:hover .product-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .product-front, .product-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+        
+        .product-front {
+            background: var(--gray-100);
+        }
+        
+        .dark-theme .product-front {
+            background: var(--gray-800);
+        }
+        
+        .product-front img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+            text-align: left;
+        }
+        
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .product-info .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .product-back {
+            background: var(--accent);
+            color: white;
+            transform: rotateY(180deg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .product-back h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .product-details {
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .product-details p {
+            margin-bottom: 10px;
+        }
+        
+        .product-back .btn {
+            margin-top: 20px;
+            background: white;
+            color: var(--accent);
+        }
+        
+        /* ===== FILTER SECTION ===== */
+        .filter-section {
+            background: var(--gray-100);
+            padding: 50px 0;
+            border-radius: 50px;
+        }
+        
+        .dark-theme .filter-section {
+            background: var(--gray-800);
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .filter-group h4 {
+            margin-bottom: 20px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        /* ===== CALCULATOR ===== */
+        .calculator-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .calculator-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+        }
+        
+        .calc-result {
+            font-size: 48px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+        
+        /* ===== CHAT WIDGET ===== */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 60px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(193, 123, 94, 0.4);
+            transition: var(--transition);
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-box {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 300px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .dark-theme .chat-box {
+            background: var(--gray-800);
+            color: white;
+        }
+        
+        .chat-box.active {
+            display: block;
+        }
+        
+        .chat-header {
+            background: var(--accent);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+        
+        /* ===== КОРЗИНА ===== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            transition: right 0.3s;
+            padding: 30px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        
+        .dark-theme .cart-sidebar {
+            background: var(--gray-900);
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+        }
+        
+        /* ===== 200 ТОВАРОВ ===== */
+        /* Создадим через JS */
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .nav-list {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="/">SC<span>SAPAT</span></a>
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">Главная</a></li>
+                    <li><a href="#catalog" class="nav-link">Каталог</a></li>
+                    <li><a href="#production" class="nav-link">Производство</a></li>
+                    <li><a href="#custom" class="nav-link">Индивидуальный пошив</a></li>
+                    <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                    <li><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="#" class="user-icon" id="userIcon">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="#" class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero секция с видео -->
+    <section id="home" class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="https://player.vimeo.com/external/370331553.sd.mp4?s=90f683ef7a3c1d0a2a1c2d8a7c8e0a7b6c5d4e3f2&profile_id=139" type="video/mp4">
+            </video>
+            <div class="overlay"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    SC Sapat
+                    <span>качество, стиль и современное производство</span>
+                </h1>
+                <p class="hero-subtitle">Премиальное производство одежды полного цикла. От разработки лекал до готовой партии.</p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+                    <a href="#custom" class="btn btn-outline">Заказать пошив</a>
+                    <a href="#production" class="btn btn-dark">Наше производство</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-down" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    
+    <!-- Каталог с фильтрами -->
+    <section id="catalog" class="catalog">
+        <div class="container">
+            <h2 class="section-title">Каталог одежды</h2>
+            <p>Более 200 моделей премиального качества</p>
+            
+            <div class="catalog-header">
+                <div class="catalog-filters" id="categoryFilters">
+                    <button class="filter-btn active" data-category="all">Все</button>
+                    <button class="filter-btn" data-category="t-shirts">Футболки</button>
+                    <button class="filter-btn" data-category="shirts">Рубашки</button>
+                    <button class="filter-btn" data-category="hoodies">Худи</button>
+                    <button class="filter-btn" data-category="jackets">Куртки</button>
+                    <button class="filter-btn" data-category="suits">Костюмы</button>
+                    <button class="filter-btn" data-category="pants">Брюки</button>
+                    <button class="filter-btn" data-category="dresses">Платья</button>
+                    <button class="filter-btn" data-category="uniform">Униформа</button>
+                </div>
+                
+                <div class="catalog-sort">
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Цена (по возрастанию)</option>
+                        <option value="price-desc">Цена (по убыванию)</option>
+                        <option value="popular">Популярные</option>
+                        <option value="new">Новинки</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Расширенные фильтры -->
+            <div class="filter-section">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <h4>Размер</h4>
+                        <div class="filter-options">
+                            <label><input type="checkbox" class="size-filter" value="xs"> XS</label>
+                            <label><input type="checkbox" class="size-filter" value="s"> S</label>
+                            <label><input type="checkbox" class="size-filter" value="m"> M</label>
+                            <label><input type="checkbox" class="size-filter" value="l"> L</label>
+                            <label><input type="checkbox" class="size-filter" value="xl"> XL</label>
+                            <label><input type="checkbox" class="size-filter" value="xxl"> XXL</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Материал</h4>
+                        <div class="filter-options">
+                            <label><input type="checkbox" class="material-filter" value="cotton"> Хлопок</label>
+                            <label><input type="checkbox" class="material-filter" value="polyester"> Полиэстер</label>
+                            <label><input type="checkbox" class="material-filter" value="wool"> Шерсть</label>
+                            <label><input type="checkbox" class="material-filter" value="silk"> Шёлк</label>
+                            <label><input type="checkbox" class="material-filter" value="linen"> Лён</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Цвет</h4>
+                        <div class="filter-options">
+                            <label><input type="checkbox" class="color-filter" value="black"> Чёрный</label>
+                            <label><input type="checkbox" class="color-filter" value="white"> Белый</label>
+                            <label><input type="checkbox" class="color-filter" value="blue"> Синий</label>
+                            <label><input type="checkbox" class="color-filter" value="red"> Красный</label>
+                            <label><input type="checkbox" class="color-filter" value="green"> Зелёный</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Цена</h4>
+                        <input type="range" min="0" max="10000" value="5000" class="price-range" id="priceRange">
+                        <div>До <span id="priceValue">5000</span> ₽</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Сетка товаров (200+) -->
+            <div class="products-grid" id="productsGrid"></div>
+            
+            <!-- Пагинация -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </section>
+    
+    <!-- Калькулятор пошива -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-grid">
+                <div>
+                    <h2>Калькулятор пошива</h2>
+                    <p>Рассчитайте точную стоимость вашего заказа за 1 минуту</p>
+                </div>
+                
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label>Тип изделия</label>
+                        <select id="calcType">
+                            <option value="tshirt">Футболка</option>
+                            <option value="shirt">Рубашка</option>
+                            <option value="hoodie">Худи</option>
+                            <option value="jacket">Куртка</option>
+                            <option value="suit">Костюм</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Количество (шт)</label>
+                        <input type="number" id="calcQuantity" value="50" min="1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Сложность</label>
+                        <select id="calcComplexity">
+                            <option value="1">Простая</option>
+                            <option value="1.5">Средняя</option>
+                            <option value="2">Сложная</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="calculateBtn">Рассчитать</button>
+                    
+                    <div class="calc-result" id="calcResult">0 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Личный кабинет (модальное окно) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content glass-card">
+            <h3>Вход в личный кабинет</h3>
+            <form id="loginForm">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Пароль" required>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+            <p>Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a></p>
+        </div>
+    </div>
+    
+    <!-- Корзина -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <h3>Корзина</h3>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+        </div>
+        <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+    </div>
+    
+    <!-- Чат -->
+    <div class="chat-widget">
+        <button class="chat-button" id="chatBtn">
+            <i class="fas fa-comment"></i>
+        </button>
+        <div class="chat-box glass-card" id="chatBox">
+            <div class="chat-header">
+                <span>Чат с поддержкой</span>
+                <button id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">Здравствуйте! Чем могу помочь?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Введите сообщение..." id="chatInput">
+                <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Кнопка наверх -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // ===== 200+ ТОВАРОВ =====
+        const categories = [
+            't-shirts', 'shirts', 'polo', 'hoodies', 'sweatshirts', 
+            'jackets', 'blazers', 'suits', 'jeans', 'pants',
+            'shorts', 'skirts', 'dresses', 'sport', 'workwear',
+            'school', 'uniform', 'medical', 'restaurant', 'hotel',
+            'corporate', 'national', 'accessories'
+        ];
+        
+        const productNames = {
+            't-shirts': ['Classic Cotton T-Shirt', 'Premium Oversize T-Shirt', 'Sport Fit T-Shirt', 'Basic Crewneck', 'V-Neck T-Shirt'],
+            'shirts': ['Business Shirt', 'Casual Shirt', 'Slim Fit Office Shirt', 'Linen Shirt', 'Oxford Shirt'],
+            'polo': ['Classic Polo', 'Sport Polo', 'Premium Polo', 'Pique Polo', 'Performance Polo'],
+            'hoodies': ['Urban Hoodie', 'Streetwear Hoodie', 'Oversize Hoodie', 'Zip Hoodie', 'Premium Hoodie'],
+            'jackets': ['Denim Jacket', 'Leather Jacket', 'Bomber Jacket', 'Winter Jacket', 'Rain Jacket'],
+            'suits': ['Classic Suit', 'Business Suit', 'Casual Suit', 'Wedding Suit', 'Tuxedo']
+        };
+        
+        function generateProducts(count = 200) {
+            const products = [];
+            
+            for (let i = 0; i < count; i++) {
+                const category = categories[Math.floor(Math.random() * categories.length)];
+                const categoryNames = productNames[category] || productNames['t-shirts'];
+                const name = categoryNames[Math.floor(Math.random() * categoryNames.length)] + ' ' + (i + 1);
+                const price = Math.floor(Math.random() * 5000) + 500;
+                const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'].slice(0, Math.floor(Math.random() * 6) + 1);
+                const colors = ['black', 'white', 'blue', 'red', 'green'].slice(0, Math.floor(Math.random() * 5) + 1);
+                const material = ['cotton', 'polyester', 'wool', 'silk', 'linen'][Math.floor(Math.random() * 5)];
+                
+                products.push({
+                    id: i + 1,
+                    category,
+                    name,
+                    price,
+                    sizes,
+                    colors,
+                    material,
+                    image: `https://images.unsplash.com/photo-${1500000000 + i}?w=400&q=80`,
+                    description: `Премиальное качество. Идеально для повседневной носки.`
+                });
+            }
+            
+            return products;
+        }
+        
+        const products = generateProducts(200);
+        let filteredProducts = [...products];
+        let currentCategory = 'all';
+        let currentPage = 1;
+        const itemsPerPage = 12;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // ===== ОТОБРАЖЕНИЕ ТОВАРОВ =====
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const toShow = filteredProducts.slice(start, end);
+            
+            grid.innerHTML = toShow.map(p => `
+                <div class="product-card">
+                    <div class="product-card-inner">
+                        <div class="product-front">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy">
+                            <div class="product-info">
+                                <h3>${p.name}</h3>
+                                <div class="price">${p.price} ₽</div>
+                            </div>
+                        </div>
+                        <div class="product-back">
+                            <h3>${p.name}</h3>
+                            <div class="product-details">
+                                <p>📏 Размеры: ${p.sizes.join(', ')}</p>
+                                <p>🎨 Цвета: ${p.colors.join(', ')}</p>
+                                <p>🧵 Материал: ${p.material}</p>
+                                <p>${p.description}</p>
+                            </div>
+                            <button class="btn btn-primary" onclick="addToCart(${p.id})">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            renderPagination();
+        }
+        
+        // ===== ПАГИНАЦИЯ =====
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+            let html = '<div class="pagination">';
+            
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+            }
+            
+            html += '</div>';
+            document.getElementById('pagination').innerHTML = html;
+        }
+        
+        function goToPage(page) {
+            currentPage = page;
+            renderProducts();
+            window.scrollTo({ top: document.getElementById('catalog').offsetTop - 100, behavior: 'smooth' });
+        }
+        
+        // ===== ФИЛЬТРЫ =====
+        function filterByCategory(category) {
+            currentCategory = category;
+            currentPage = 1;
+            
+            if (category === 'all') {
+                filteredProducts = [...products];
+            } else {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            
+            // Применяем другие фильтры
+            applyFilters();
+        }
+        
+        function applyFilters() {
+            // Фильтр по размеру
+            const selectedSizes = Array.from(document.querySelectorAll('.size-filter:checked')).map(cb => cb.value);
+            if (selectedSizes.length > 0) {
+                filteredProducts = filteredProducts.filter(p => 
+                    p.sizes.some(s => selectedSizes.includes(s))
+                );
+            }
+            
+            // Фильтр по материалу
+            const selectedMaterials = Array.from(document.querySelectorAll('.material-filter:checked')).map(cb => cb.value);
+            if (selectedMaterials.length > 0) {
+                filteredProducts = filteredProducts.filter(p => 
+                    selectedMaterials.includes(p.material)
+                );
+            }
+            
+            // Фильтр по цене
+            const maxPrice = parseInt(document.getElementById('priceRange').value);
+            filteredProducts = filteredProducts.filter(p => p.price <= maxPrice);
+            
+            renderProducts();
+        }
+        
+        // ===== СОРТИРОВКА =====
+        function sortProducts(type) {
+            if (type === 'price-asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (type === 'price-desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+            renderProducts();
+        }
+        
+        // ===== КОРЗИНА =====
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartSidebar();
+        }
+        
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+        
+        function updateCartSidebar() {
+            const cartItems = document.getElementById('cartItems');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>${item.price} ₽</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('cartTotal').textContent = total;
+        }
+        
+        // ===== КАЛЬКУЛЯТОР =====
+        document.getElementById('calculateBtn').addEventListener('click', function() {
+            const type = document.getElementById('calcType').value;
+            const quantity = parseInt(document.getElementById('calcQuantity').value);
+            const complexity = parseFloat(document.getElementById('calcComplexity').value);
+            
+            const basePrices = {
+                tshirt: 500,
+                shirt: 800,
+                hoodie: 1200,
+                jacket: 2000,
+                suit: 3500
+            };
+            
+            const basePrice = basePrices[type] || 500;
+            const total = basePrice * quantity * complexity;
+            
+            document.getElementById('calcResult').textContent = total.toLocaleString() + ' ₽';
+        });
+        
+        // ===== ТЕМА =====
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        });
+        
+        // ===== КОРЗИНА (открыть/закрыть) =====
+        document.getElementById('cartIcon').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('cartSidebar').classList.toggle('active');
+            document.getElementById('cartOverlay').style.display = 'block';
+        });
+        
+        document.getElementById('cartOverlay').addEventListener('click', function() {
+            this.style.display = 'none';
+            document.getElementById('cartSidebar').classList.remove('active');
+        });
+        
+        // ===== ЧАТ =====
+        document.getElementById('chatBtn').addEventListener('click', function() {
+            document.getElementById('chatBox').classList.toggle('active');
+        });
+        
+        document.getElementById('closeChat').addEventListener('click', function() {
+            document.getElementById('chatBox').classList.remove('active');
+        });
+        
+        document.getElementById('sendChat').addEventListener('click', function() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            
+            if (input.value.trim()) {
+                messages.innerHTML += `<div class="message user">${input.value}</div>`;
+                input.value = '';
+                
+                // Ответ бота
+                setTimeout(() => {
+                    messages.innerHTML += `<div class="message bot">Спасибо за сообщение! Наш менеджер ответит в течение 5 минут.</div>`;
+                    messages.scrollTop = messages.scrollHeight;
+                }, 1000);
+            }
+        });
+        
+        // ===== СКРОЛЛ =====
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            const header = document.getElementById('header');
+            
+            if (window.scrollY > 500) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // ===== ОБРАБОТЧИКИ ФИЛЬТРОВ =====
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                filterByCategory(this.dataset.category);
+            });
+        });
+        
+        document.getElementById('sortSelect').addEventListener('change', function() {
+            sortProducts(this.value);
+        });
+        
+        document.getElementById('priceRange').addEventListener('input', function() {
+            document.getElementById('priceValue').textContent = this.value;
+            applyFilters();
+        });
+        
+        document.querySelectorAll('.size-filter, .material-filter, .color-filter').forEach(cb => {
+            cb.addEventListener('change', applyFilters);
+        });
+        
+        // ===== ЛИЧНЫЙ КАБИНЕТ =====
+        document.getElementById('userIcon').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Здесь можно открыть модальное окно
+        });
+        
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartCount();
+            updateCartSidebar();
+        });
+    </script src="script.js"></script>>
+</body>
+</html>
